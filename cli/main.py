@@ -660,6 +660,14 @@ def save_report_to_disk(final_state, ticker: str, save_path: Path):
         analysts_dir.mkdir(exist_ok=True)
         (analysts_dir / "fundamentals.md").write_text(final_state["fundamentals_report"])
         analyst_parts.append(("Fundamentals Analyst", final_state["fundamentals_report"]))
+    if final_state.get("options_report"):
+        analysts_dir.mkdir(exist_ok=True)
+        (analysts_dir / "options.md").write_text(final_state["options_report"])
+        analyst_parts.append(("Options Analyst", final_state["options_report"]))
+    if final_state.get("product_report"):
+        analysts_dir.mkdir(exist_ok=True)
+        (analysts_dir / "product.md").write_text(final_state["product_report"])
+        analyst_parts.append(("Product Analyst", final_state["product_report"]))
     if analyst_parts:
         content = "\n\n".join(f"### {name}\n{text}" for name, text in analyst_parts)
         sections.append(f"## I. Analyst Team Reports\n\n{content}")

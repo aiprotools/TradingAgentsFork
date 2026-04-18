@@ -30,8 +30,10 @@ from tradingagents.agents.utils.agent_utils import (
     get_income_statement,
     get_news,
     get_insider_transactions,
-    get_global_news
+    get_global_news,
 )
+from tradingagents.agents.utils.options_tools import get_options_chain, get_options_metrics
+from tradingagents.agents.utils.product_tools import get_google_trends, get_sec_revenue_segments
 
 from .conditional_logic import ConditionalLogic
 from .setup import GraphSetup
@@ -180,11 +182,23 @@ class TradingAgentsGraph:
             ),
             "fundamentals": ToolNode(
                 [
-                    # Fundamental analysis tools
                     get_fundamentals,
                     get_balance_sheet,
                     get_cashflow,
                     get_income_statement,
+                ]
+            ),
+            "options": ToolNode(
+                [
+                    get_options_metrics,
+                    get_options_chain,
+                ]
+            ),
+            "product": ToolNode(
+                [
+                    get_google_trends,
+                    get_sec_revenue_segments,
+                    get_news,
                 ]
             ),
         }
@@ -233,6 +247,8 @@ class TradingAgentsGraph:
             "sentiment_report": final_state["sentiment_report"],
             "news_report": final_state["news_report"],
             "fundamentals_report": final_state["fundamentals_report"],
+            "options_report": final_state.get("options_report", ""),
+            "product_report": final_state.get("product_report", ""),
             "investment_debate_state": {
                 "bull_history": final_state["investment_debate_state"]["bull_history"],
                 "bear_history": final_state["investment_debate_state"]["bear_history"],

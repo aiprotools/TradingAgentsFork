@@ -5,6 +5,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 
 from tradingagents.agents import *
+from tradingagents.agents.analysts.options_analyst import create_options_analyst
+from tradingagents.agents.analysts.product_analyst import create_product_analyst
 from tradingagents.agents.utils.agent_states import AgentState
 
 from .conditional_logic import ConditionalLogic
@@ -83,6 +85,20 @@ class GraphSetup:
             )
             delete_nodes["fundamentals"] = create_msg_delete()
             tool_nodes["fundamentals"] = self.tool_nodes["fundamentals"]
+
+        if "options" in selected_analysts:
+            analyst_nodes["options"] = create_options_analyst(
+                self.quick_thinking_llm
+            )
+            delete_nodes["options"] = create_msg_delete()
+            tool_nodes["options"] = self.tool_nodes["options"]
+
+        if "product" in selected_analysts:
+            analyst_nodes["product"] = create_product_analyst(
+                self.quick_thinking_llm
+            )
+            delete_nodes["product"] = create_msg_delete()
+            tool_nodes["product"] = self.tool_nodes["product"]
 
         # Create researcher and manager nodes
         bull_researcher_node = create_bull_researcher(
