@@ -15,6 +15,8 @@ ANALYST_ORDER = [
     ("Social Media Analyst", AnalystType.SOCIAL),
     ("News Analyst", AnalystType.NEWS),
     ("Fundamentals Analyst", AnalystType.FUNDAMENTALS),
+    ("Options Analyst", AnalystType.OPTIONS),
+    ("Product Analyst", AnalystType.PRODUCT),
 ]
 
 
